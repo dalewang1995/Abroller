@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="腹肌轮次数推测与训练统计，手机放入支架即可计数。" />
+  <title>腹肌轮计数</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1 data-i18n="app.title">腹肌轮计数</h1>
+        <p data-i18n="app.subtitle">支架推拉推测次数，本地保存统计</p>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="micBtn" aria-pressed="false" aria-label="语音纠正计数，已关闭" title="语音纠正计数" data-i18n-title="title.mic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="3" width="6" height="11" rx="3" />
+            <path d="M5 11a7 7 0 0 0 14 0" />
+            <path d="M12 18v3" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="voiceBtn" aria-pressed="true" aria-label="语音报数，已开启" title="语音报数" data-i18n-title="title.voice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5z" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+            <path d="M18 6a8 8 0 0 1 0 12" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn lang-btn" id="langBtn" aria-label="切换到英文" title="切换到英文">EN</button>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="页面" data-i18n-aria-label="tab.aria">
+      <button type="button" role="tab" id="tab-train" aria-controls="panel-train" aria-selected="true" data-i18n="tab.train">训练</button>
+      <button type="button" role="tab" id="tab-stats" aria-controls="panel-stats" aria-selected="false" data-i18n="tab.stats">统计</button>
+    </div>
+
+    <main id="panel-train" class="panel active" role="tabpanel" aria-labelledby="tab-train">
+      <div class="status-row">
+        <div class="badge" id="statusBadge">
+          <span class="dot" id="statusDot"></span>
+          <span id="statusText">将手机稳固放入支架</span>
+        </div>
+      </div>
+      <div id="banner" class="banner" role="status"></div>
+
+      <section class="workout" aria-label="本次计数" data-i18n-aria-label="workout.aria">
+        <div class="count-wrap">
+          <div id="count" aria-live="polite" aria-atomic="true">0</div>
+          <span class="unit" data-i18n="unit">次</span>
+        </div>
+        <div class="phase" id="phaseText">点击开始后保持起始姿势校准</div>
+        <div class="stroke" aria-hidden="false">
+          <div class="stroke-track">
+            <div class="stroke-fill" id="strokeFill"></div>
+          </div>
+          <div class="stroke-labels">
+            <span data-i18n="stroke.start">起始</span>
+            <span id="strokeHint" data-i18n="stroke.push">推出幅度</span>
+            <span data-i18n="stroke.end">到位</span>
+          </div>
+          <progress id="strokeProg" class="sr-only" max="100" value="0" data-i18n="stroke.push">推出幅度</progress>
+        </div>
+        <div class="metrics">
+          <div class="metric">
+            <div class="label" data-i18n="metric.duration">本次时长</div>
+            <div class="value" id="sessionTime">0:00</div>
+          </div>
+          <div class="metric">
+            <div class="label" data-i18n="metric.today">今日已练</div>
+            <div class="value" id="todayLive">0</div>
+          </div>
+          <div class="metric">
+            <div class="label" data-i18n="metric.tilt">倾斜角度</div>
+            <div class="value" id="axisLabel">待机</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="controls">
+        <button type="button" class="btn-primary" id="startBtn" data-i18n="btn.start">开始训练</button>
+        <div class="row">
+          <button type="button" class="btn-ghost" id="endBtn" data-i18n="btn.end">结束并保存</button>
+          <button type="button" class="btn-ghost" id="pipBtn" data-i18n="btn.pip">悬浮窗</button>
+        </div>
+        <div class="settings" aria-label="检测与声音设置" data-i18n-aria-label="settings.aria">
+          <div class="setting-row">
+            <label for="sensRange" data-i18n="settings.sensitivity">灵敏度</label>
+            <input type="range" id="sensRange" min="1" max="5" step="1" value="3" aria-label="检测灵敏度" data-i18n-aria-label="settings.sensitivityAria" />
+            <span class="setting-val" id="sensValue">标准</span>
+          </div>
+          <div class="setting-row">
+            <span class="setting-name" data-i18n="settings.sound">提示音</span>
+            <button type="button" class="chip" id="soundBtn" aria-pressed="true">已开启</button>
+            <button type="button" class="chip chip-ghost" id="testSoundBtn" data-i18n="settings.test">试听</button>
+          </div>
+          <div class="setting-row">
+            <span class="setting-name" data-i18n="settings.voiceCorrect">语音纠正</span>
+            <button type="button" class="chip" id="micChip" aria-pressed="false">已关闭</button>
+            <span class="setting-hint" data-i18n="settings.voiceHint">说数字即可改次数</span>
+          </div>
+        </div>
+        <button type="button" class="btn-danger-text" id="resetBtn" data-i18n="btn.reset">清零本次（不写入统计）</button>
+        <p class="hint" data-i18n="hint.main">开始后保持起始姿势约 1.4 秒完成校准，竖放横放均可。开启语音纠正后，训练中说「改成 12」即可修正次数。</p>
+      </div>
+    </main>
+
+    <section id="panel-stats" class="panel" role="tabpanel" aria-labelledby="tab-stats" hidden>
+      <div class="stats-grid">
+        <article class="stat-card">
+          <div class="label" data-i18n="stats.today">今日次数</div>
+          <div class="value" id="statToday">0</div>
+        </article>
+        <article class="stat-card">
+          <div class="label" data-i18n="stats.week">近 7 日</div>
+          <div class="value" id="statWeek">0</div>
+        </article>
+        <article class="stat-card">
+          <div class="label" data-i18n="stats.sessions">训练次数</div>
+          <div class="value" id="statSessions">0</div>
+        </article>
+      </div>
+
+      <h2 class="section-title" data-i18n="stats.weekTitle">近 7 日次数</h2>
+      <div class="chart" id="weekChart" aria-label="近七天训练次数柱状图"></div>
+
+      <h2 class="section-title" data-i18n="stats.recentTitle">最近记录</h2>
+      <div id="historyWrap"></div>
+    </section>
+  </div>
+
+  <dialog id="confirmDialog" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle" data-i18n="dialog.endTitle">结束并保存？</h2>
+    <p id="confirmBody"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn-ghost" id="confirmCancel" data-i18n="dialog.cancel">取消</button>
+      <button type="button" class="confirm" id="confirmOk" data-i18n="dialog.confirmSave">确认保存</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>

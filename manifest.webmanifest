@@ -1,0 +1,18 @@
+{
+  "name": "腹肌轮计数 · Ab Roller Counter",
+  "short_name": "腹肌轮",
+  "description": "腹肌轮推拉计数与训练统计 / Ab roller rep counter with workout stats.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
