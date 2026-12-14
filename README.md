@@ -4,6 +4,17 @@
 
 在线使用：[abroller.fish95.com](https://abroller.fish95.com)
 
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/training-zh.png" width="280" alt="中文训练界面" /><br /><sub>训练 · 中文</sub></td>
+    <td align="center"><img src="docs/screenshots/training-en.png" width="280" alt="English workout screen" /><br /><sub>Workout · English</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/stats-zh.png" width="240" alt="中文训练统计界面" /><br /><sub>统计 · 中文</sub></td>
+    <td align="center"><img src="docs/screenshots/stats-en.png" width="240" alt="English training stats screen" /><br /><sub>Stats · English</sub></td>
+  </tr>
+</table>
+
 > Put your phone in the ab roller bracket and let its motion sensors count reps. Bilingual (中文 / English), voice count correction, voice announcements, Picture-in-Picture, and on-device stats — a static front-end with no backend.
 
 ## 功能
@@ -29,6 +40,8 @@
 ├── wrangler.toml               # Cloudflare Pages 项目配置
 ├── .gitignore
 ├── README.md
+├── docs/
+│   └── screenshots/            # README 界面截图（中英文训练/统计）
 └── assets/
     ├── css/
     │   └── styles.css          # 全部样式（含横屏布局）
