@@ -2,8 +2,6 @@
 
 把手机放进腹肌轮支架，用手机运动传感器自动数次数。支持中英文切换、语音纠正计数、语音报数、悬浮窗和本地训练统计，纯静态前端，无需后端。
 
-在线使用：[abroller.fish95.com](https://abroller.fish95.com)
-
 <table>
   <tr>
     <td align="center"><img src="docs/screenshots/training-zh.png" width="280" alt="中文训练界面" /><br /><sub>训练 · 中文</sub></td>
@@ -36,8 +34,8 @@
 ├── abroller.html               # 旧路径跳转到首页
 ├── manifest.webmanifest        # PWA manifest
 ├── favicon.svg                 # 站点图标
-├── _headers                    # Cloudflare Pages 响应头（安全与权限策略）
-├── wrangler.toml               # Cloudflare Pages 项目配置
+├── _headers                    # 响应头配置（安全与权限策略）
+├── wrangler.toml               # 静态站点托管配置
 ├── .gitignore
 ├── README.md
 ├── docs/
@@ -65,33 +63,7 @@ python3 -m http.server 8765
 # 打开 http://localhost:8765
 ```
 
-也可以用 Wrangler 本地模拟 Cloudflare Pages：
-
-```bash
-npx wrangler pages dev . --port 8788
-```
-
-注意：运动传感器、麦克风、悬浮窗都需要安全上下文（HTTPS），并且必须用**手机**打开才能计数。手机上测试建议先部署（或使用 HTTPS 隧道）；电脑浏览器只用于查看统计和界面。
-
-## 部署到 Cloudflare Pages
-
-仓库已包含 `wrangler.toml`（`pages_build_output_dir = "."`），无需构建步骤，直接上传静态目录：
-
-```bash
-npx wrangler pages deploy . --project-name abroller --branch main --commit-dirty=true
-```
-
-如果通过 GitHub 关联 Cloudflare Pages：
-
-- Framework preset：`None`
-- Build command：留空
-- Build output directory：`/`
-- Production branch：`main`
-
-`_headers` 会在 Pages 上自动生效。自定义域名 `abroller.fish95.com` 需要：
-
-1. 在 Pages 项目的 Custom domains 中绑定 `abroller.fish95.com`；
-2. 在 `fish95.com` DNS 中添加 CNAME：`abroller` → `abroller.pages.dev`（建议开启代理）。
+注意：运动传感器、麦克风、悬浮窗都需要安全上下文（HTTPS），并且必须用**手机**打开才能计数；电脑浏览器只用于查看统计和界面。手机上测试请通过 HTTPS 访问。
 
 ## 使用说明
 
@@ -106,7 +78,7 @@ npx wrangler pages deploy . --project-name abroller --branch main --commit-dirty
 ### 权限与数据
 
 - **传感器权限**：iOS Safari 会在点击开始时请求「动作与方向」权限；Android Chrome 一般直接可用。必须 HTTPS。
-- **麦克风权限**：仅在开启「语音纠正」并使用语音识别时需要，按站点授予；`abroller.fish95.com` 与 `*.pages.dev` 属于不同站点，需要分别授权。若在 Chrome 中拒绝过，可在地址栏左侧的站点设置里改回「允许」。
+- **麦克风权限**：仅在开启「语音纠正」并使用语音识别时需要，按站点授予；不同域名或站点需要分别授权。若在 Chrome 中拒绝过，可在地址栏左侧的站点设置里改回「允许」。
 - **网络**：语音识别由浏览器提供的在线服务完成，需要网络连接；语音合成与提示音在本地完成。
 - **隐私**：训练记录和设置只保存在当前浏览器的 `localStorage`（键名 `abroller-v1`），不会上传到任何服务器。
 - **静音开关**：iPhone 打开静音键时系统可能静音网页声音；如听不到提示音，请检查机身静音开关与媒体音量。
@@ -142,7 +114,6 @@ npx wrangler pages deploy . --project-name abroller --branch main --commit-dirty
 
 ```bash
 python3 -m http.server 8765   # then open http://localhost:8765
-npx wrangler pages deploy . --project-name abroller --branch main --commit-dirty=true
 ```
 
 Open the site on a phone over HTTPS, place the phone in the bracket (portrait or landscape), tap **Start workout**, hold the starting position for ~1.4s to calibrate, then roll out and return. Toggle the language with the **EN / 中** button in the top-right corner. Enable **Voice fix** to correct the count by saying a number (e.g. "set to twelve"), and **Voice announcements** for spoken rep counts. Stats and settings stay in `localStorage` on the device.
