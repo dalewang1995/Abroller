@@ -56,14 +56,9 @@
 
 ## 本地运行
 
-项目使用原生 ES Modules，需要通过 HTTP 服务访问（直接双击 `index.html` 会因 `file://` 模块限制无法加载）：
+平时直接把 <https://abroller.fish95.com> 加到主屏幕用就行。要在本地改代码时，用编辑器的 Live Server 插件打开 `index.html` 最省事（VS Code / Cursor 右键 → Open with Live Server）；有 Node 的话也可以 `npx serve .`。项目用了原生 ES Modules，直接双击 `index.html` 会因为 `file://` 限制打不开。
 
-```bash
-python3 -m http.server 8765
-# 打开 http://localhost:8765
-```
-
-注意：运动传感器、麦克风、悬浮窗都需要安全上下文（HTTPS），并且必须用**手机**打开才能计数；电脑浏览器只用于查看统计和界面。手机上测试请通过 HTTPS 访问。
+运动传感器、麦克风和悬浮窗都需要安全上下文（HTTPS），而且必须用**手机**打开才能计数；电脑浏览器只用于查看统计和界面。
 
 ## 使用说明
 
@@ -112,8 +107,6 @@ python3 -m http.server 8765
 
 ## English quick start
 
-```bash
-python3 -m http.server 8765   # then open http://localhost:8765
-```
+Open <https://abroller.fish95.com> on your phone (HTTPS is required for motion sensors and the microphone). For local development, serve the folder with your editor's Live Server extension, or run `npx serve .` if you have Node installed.
 
 Open the site on a phone over HTTPS, place the phone in the bracket (portrait or landscape), tap **Start workout**, hold the starting position for ~1.4s to calibrate, then roll out and return. Toggle the language with the **EN / 中** button in the top-right corner. Enable **Voice fix** to correct the count by saying a number (e.g. "set to twelve"), and **Voice announcements** for spoken rep counts. Stats and settings stay in `localStorage` on the device.
